@@ -1,0 +1,467 @@
+/* =================================================================
+   Portfólio — Murilo Henrique Kolling
+   Folha de estilos em CSS3 puro (sem frameworks).
+
+   Organização:
+   1. Variáveis de cor
+   2. Reset e estilos base
+   3. Cabeçalho e menu (incluindo menu responsivo)
+   4. Componentes reutilizáveis (botões, cartões, títulos)
+   5. Seções: Sobre, Formação, Portfólio, Contato
+   6. Modal de confirmação e rodapé
+   7. Responsividade (media queries)
+   ================================================================= */
+
+/* ---------- 1. VARIÁVEIS DE COR ---------- */
+/* Cores do site: todas saem destas variáveis */
+:root {
+  --fundo: #f6f4ef;
+  --fundo-alt: #ecebe4;
+  --superficie: #ffffff;
+  --texto: #1d2129;
+  --texto-suave: #5b6170;
+  --borda: #dcd9cf;
+  --primaria: #0f6e5c;          /* verde-petróleo */
+  --primaria-hover: #0b5546;
+  --primaria-suave: #d6ece6;
+  --acento: #e2a33b;            /* âmbar para detalhes */
+  --erro: #c0392b;
+  --sombra: 0 10px 30px rgba(20, 30, 40, 0.08);
+  --raio: 4px;
+  --altura-menu: 68px;
+}
+
+
+/* ---------- 2. RESET E BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;                       /* rolagem suave entre as âncoras */
+  scroll-padding-top: var(--altura-menu);        /* compensa o menu fixo ao pular para uma seção */
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--fundo);
+  color: var(--texto);
+  line-height: 1.65;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  line-height: 1.2;
+}
+
+a { color: var(--primaria); }
+ul, ol { list-style: none; }
+
+/* Container centraliza o conteúdo e limita a largura */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- 3. CABEÇALHO E MENU ---------- */
+.cabecalho {
+  position: fixed;               /* menu fixo no topo, visível em todas as seções */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--altura-menu);
+  z-index: 100;
+  background-color: color-mix(in srgb, var(--fundo) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho__conteudo {
+  max-width: 1080px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--texto);
+  text-decoration: none;
+  margin-right: auto;            /* empurra menu e botões para a direita */
+}
+.logo span { color: var(--acento); }
+
+.menu ul {
+  display: flex;
+  gap: 4px;
+}
+
+.menu__link {
+  display: block;
+  padding: 8px 14px;
+  border-radius: var(--raio);
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+.menu__link:hover { color: var(--texto); background-color: var(--fundo-alt); }
+
+/* Link da seção que está visível na tela (classe aplicada pelo JS) */
+.menu__link.ativo {
+  color: var(--primaria);
+  background-color: var(--primaria-suave);
+}
+
+
+/* Botão hambúrguer: escondido no desktop, aparece no celular (ver media query) */
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--texto);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+/* Quando o menu está aberto, as 3 linhas viram um "X" */
+.menu-toggle.aberto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.aberto span:nth-child(2) { opacity: 0; }
+.menu-toggle.aberto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- 4. COMPONENTES ---------- */
+.secao {
+  padding: 96px 0;
+}
+.secao--alternada { background-color: var(--fundo-alt); }
+
+
+.titulo-secao {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  margin-bottom: 36px;
+}
+
+.subtitulo {
+  font-size: 1.4rem;
+  margin: 56px 0 20px;
+}
+
+.destaque { color: var(--primaria); }
+
+.botao {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: var(--raio);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
+}
+.botao:hover { transform: translateY(-2px); }
+.botao--primario { background-color: var(--primaria); color: #fff; }
+.botao--primario:hover { background-color: var(--primaria-hover); }
+.botao--secundario { border-color: var(--borda); color: var(--texto); }
+.botao--secundario:hover { border-color: var(--primaria); }
+.botao--largo { width: 100%; }
+
+.cartao {
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 28px;
+  box-shadow: var(--sombra);
+}
+
+
+/* ---------- 5. SEÇÕES ---------- */
+
+/* --- Sobre mim --- */
+.secao--sobre {
+  padding-top: calc(var(--altura-menu) + 72px);
+}
+
+.sobre {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.sobre__nome {
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  margin-bottom: 12px;
+}
+
+.sobre__cargo {
+  color: var(--texto-suave);
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+.sobre__apresentacao {
+  font-size: 1.08rem;
+  margin-bottom: 16px;
+  max-width: 60ch;
+}
+
+.sobre__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+
+.cartao__titulo { font-size: 1.15rem; margin-bottom: 14px; }
+
+.info-lista div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--borda);
+}
+.info-lista div:last-child { border-bottom: none; }
+.info-lista dt { color: var(--texto-suave); }
+.info-lista dd { font-weight: 500; text-align: right; }
+#idade { color: var(--texto-suave); font-weight: 400; }
+
+.hobbies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.hobby {
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  transition: border-color 0.25s;
+}
+.hobby:hover { border-color: var(--primaria); }
+.hobby h3 { margin-bottom: 6px; }
+.hobby p { color: var(--texto-suave); font-size: 0.95rem; }
+
+/* --- Formação: linha do tempo --- */
+.linha-tempo {
+  position: relative;
+  padding-left: 32px;
+}
+/* Linha vertical da linha do tempo */
+.linha-tempo::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background-color: var(--borda);
+}
+
+.linha-tempo__item {
+  position: relative;
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+/* Bolinha de cada item na linha do tempo */
+.linha-tempo__item::before {
+  content: '';
+  position: absolute;
+  left: -32px;
+  top: 28px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--fundo-alt);
+  border: 3px solid var(--primaria);
+}
+.linha-tempo__item h3 { font-size: 1.25rem; margin: 8px 0 4px; }
+.linha-tempo__local { color: var(--primaria); font-weight: 500; margin-bottom: 8px; }
+
+
+
+
+/* Idiomas: lista simples */
+.idiomas {
+  display: grid;
+  gap: 8px;
+  color: var(--texto-suave);
+}
+.idiomas strong { color: var(--texto); }
+
+/* --- Portfólio --- */
+.cartao--aviso {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  max-width: 760px;
+  font-size: 1.05rem;
+}
+
+/* --- Contato --- */
+.contato {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: start;
+}
+.contato__info p { color: var(--texto-suave); margin-bottom: 24px; }
+
+.contato__canais { display: grid; gap: 14px; }
+
+.canal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  color: var(--texto);
+  text-decoration: none;
+  word-break: break-word;
+  transition: border-color 0.2s;
+}
+.canal:hover { border-color: var(--primaria); }
+
+.campo { margin-bottom: 18px; }
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--texto);
+  background-color: var(--fundo);
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--primaria);
+  box-shadow: 0 0 0 3px var(--primaria-suave);
+}
+
+/* Estado de erro: aplicado pelo JS quando o campo é inválido */
+.campo.invalido input,
+.campo.invalido textarea { border-color: var(--erro); }
+.campo__erro {
+  display: block;
+  min-height: 1.2em;
+  margin-top: 4px;
+  color: var(--erro);
+  font-size: 0.85rem;
+}
+
+/* ---------- 6. MODAL E RODAPÉ ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background-color: rgba(10, 14, 20, 0.55);
+  animation: aparecer 0.25s ease;
+}
+.modal[hidden] { display: none; }
+
+.modal__caixa {
+  background-color: var(--superficie);
+  border-radius: var(--raio);
+  padding: 36px 32px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--sombra);
+  animation: subir 0.3s ease;
+}
+.modal__caixa h2 { margin-bottom: 8px; }
+.modal__caixa p { color: var(--texto-suave); margin-bottom: 24px; }
+
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes subir { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.rodape {
+  text-align: center;
+  padding: 28px 20px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--borda);
+}
+
+/* ---------- 7. RESPONSIVIDADE ---------- */
+
+/* Tablets e telas médias */
+@media (max-width: 860px) {
+  .sobre,
+  .contato { grid-template-columns: 1fr; }
+  .hobbies { grid-template-columns: 1fr 1fr; }
+}
+
+/* Celulares: o menu vira um painel que abre/fecha pelo botão hambúrguer */
+@media (max-width: 700px) {
+  .menu-toggle { display: flex; order: 3; }
+
+  .menu {
+    position: absolute;
+    top: var(--altura-menu);
+    left: 0;
+    right: 0;
+    background-color: var(--superficie);
+    border-bottom: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+    /* escondido por padrão (altura zero) */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  /* Classe adicionada pelo JS ao clicar no hambúrguer */
+  .menu.aberto { max-height: 320px; }
+
+  .menu ul {
+    flex-direction: column;
+    padding: 12px 20px 20px;
+  }
+  .menu__link { padding: 12px 16px; border-radius: var(--raio); }
+
+  .secao { padding: 72px 0; }
+  .hobbies,
+  .cartao { padding: 22px; }
+}

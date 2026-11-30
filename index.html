@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!--
+  Portfólio pessoal (Currículo Online) — Murilo Henrique Kolling
+  Atividade Prática — Fundamentos da Programação Web (Uninter)
+
+  Estrutura escolhida: Single Page Website com navegação por âncoras.
+  Cada item do menu leva a uma <section> com o id correspondente
+  (#sobre, #formacao, #portfolio, #contato), sem recarregar a página.
+
+  Tecnologias: HTML5 + CSS3 puro + JavaScript puro (sem frameworks).
+-->
+<html lang="pt-BR">
+<head>
+  <!-- Codificação de caracteres para exibir acentos corretamente -->
+  <meta charset="UTF-8">
+  <!-- Viewport: faz o layout se adaptar a celulares e tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio e currículo online de Murilo Henrique Kolling, estudante de Análise e Desenvolvimento de Sistemas.">
+  <meta name="author" content="Murilo Henrique Kolling">
+  <title>Murilo Kolling | Portfólio</title>
+
+  <!-- Fontes do Google Fonts (apenas tipografia, não é framework) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Folha de estilos própria -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO / MENU FIXO ===================== -->
+  <header class="cabecalho">
+    <div class="cabecalho__conteudo">
+      <!-- Logo com as iniciais: também funciona como link para o topo -->
+      <a href="#sobre" class="logo" aria-label="Ir para o início">MK<span>.</span></a>
+
+      <!-- Botão "hambúrguer": só aparece em telas pequenas (controlado via CSS + JS) -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Menu de navegação por âncoras: visível em todas as seções -->
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="#sobre" class="menu__link ativo">Sobre mim</a></li>
+          <li><a href="#formacao" class="menu__link">Formação</a></li>
+          <li><a href="#portfolio" class="menu__link">Portfólio</a></li>
+          <li><a href="#contato" class="menu__link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== SEÇÃO 1: SOBRE MIM ===================== -->
+    <section id="sobre" class="secao secao--sobre">
+      <div class="container sobre">
+        <div class="sobre__texto">
+          <h1 class="sobre__nome">Murilo Henrique <span class="destaque">Kolling</span></h1>
+          <p class="sobre__cargo">Desenvolvedor em formação · Análise e Desenvolvimento de Sistemas</p>
+
+          <!-- Texto de apresentação -->
+          <p class="sobre__apresentacao">
+            Sou um desenvolvedor em formação cursando Análise e Desenvolvimento de Sistemas pela Uninter,
+            movido por desafios e solução de problemas — seja depurando uma integração em ambiente de
+            produção ou idealizando soluções web.
+          </p>
+          <p class="sobre__apresentacao">
+            Acredito que um bom software une <strong>código bem estruturado</strong>, <strong>lógica sólida</strong>
+            e uma <strong>interface intuitiva</strong>.
+          </p>
+
+          <div class="sobre__acoes">
+            <a href="#contato" class="botao botao--primario">Fale comigo</a>
+            <a href="#formacao" class="botao botao--secundario">Ver formação</a>
+          </div>
+        </div>
+
+        <!-- Cartão lateral com informações pessoais -->
+        <aside class="cartao cartao--info" aria-label="Informações pessoais">
+          <h2 class="cartao__titulo">Informações pessoais</h2>
+          <dl class="info-lista">
+            <div><dt>Nome</dt><dd>Murilo Henrique Kolling</dd></div>
+            <!-- A idade é calculada automaticamente pelo JavaScript a partir da data de nascimento -->
+            <div><dt>Nascimento</dt><dd><time datetime="2006-04-26">26/04/2006</time> <span id="idade"></span></dd></div>
+            <div><dt>Ocupação</dt><dd>Estudante na Uninter</dd></div>
+            <div><dt>Cidade</dt><dd>Lages – SC</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- Hobbies -->
+      <div class="container">
+        <h2 class="subtitulo">Hobbies</h2>
+        <ul class="hobbies">
+          <li class="hobby">
+            <h3>Esportes</h3>
+            <p>Praticar esportes para manter o corpo e a mente em movimento.</p>
+          </li>
+          <li class="hobby">
+            <h3>Séries e filmes</h3>
+            <p>Assistir séries e filmes nos momentos de descanso.</p>
+          </li>
+          <li class="hobby">
+            <h3>Jogos</h3>
+            <p>Jogar — diversão que também treina estratégia e raciocínio.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO 2: FORMAÇÃO ===================== -->
+    <section id="formacao" class="secao secao--alternada">
+      <div class="container">
+        <h2 class="titulo-secao">Formação</h2>
+
+        <!-- Linha do tempo: da formação mais recente para a mais antiga -->
+        <ol class="linha-tempo">
+          <li class="linha-tempo__item">
+            <h3>Análise e Desenvolvimento de Sistemas</h3>
+            <p class="linha-tempo__local">Uninter — Lages, SC · Cursando</p>
+            <p>Graduação tecnológica com foco em programação, banco de dados, engenharia de software e desenvolvimento web.</p>
+          </li>
+          <li class="linha-tempo__item">
+            <h3>Ensino Médio Técnico em Informática</h3>
+            <p class="linha-tempo__local">Instituto Federal do Sul de Minas — Campus Três Corações, MG · Concluído</p>
+            <p>Formação técnica integrada ao ensino médio, onde tive meu primeiro contato com a área de tecnologia e com a lógica de programação.</p>
+          </li>
+        </ol>
+
+        <!-- Idiomas -->
+        <h2 class="subtitulo">Idiomas</h2>
+        <ul class="idiomas">
+          <li><strong>Português</strong> — nativo</li>
+          <li><strong>Inglês</strong> — intermediário</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO 3: PORTFÓLIO ===================== -->
+    <section id="portfolio" class="secao">
+      <div class="container">
+        <h2 class="titulo-secao">Portfólio</h2>
+
+        <div class="cartao cartao--aviso">
+          <p>
+            Ainda estou com meus projetos somente em fase de idealização, não estão nem em fase inicial
+            de desenvolvimento ainda, logo não tenho link para colocar nesta seção.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO 4: CONTATO ===================== -->
+    <section id="contato" class="secao secao--alternada">
+      <div class="container contato">
+        <div class="contato__info">
+          <h2 class="titulo-secao">Contato</h2>
+          <p>Ficou interessado no meu perfil ou quer trocar uma ideia? Envie uma mensagem pelo formulário ou fale comigo diretamente:</p>
+
+          <ul class="contato__canais">
+            <li>
+              <!-- Link direto para conversa no WhatsApp (abre em nova aba) -->
+              <a href="https://wa.me/5542998737628" target="_blank" rel="noopener noreferrer" class="canal">
+                <span><strong>WhatsApp</strong><br>(42) 99873-7628</span>
+              </a>
+            </li>
+            <li>
+              <!-- Link mailto: abre o aplicativo de e-mail do usuário -->
+              <a href="mailto:murilohkolling@gmail.com" class="canal">
+                <span><strong>E-mail</strong><br>murilohkolling@gmail.com</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!--
+          Formulário de contato.
+          "novalidate" desativa a validação nativa do navegador para que
+          a validação seja feita inteiramente pelo JavaScript (js/script.js).
+        -->
+        <form class="formulario cartao" id="formContato" novalidate>
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name">
+            <small class="campo__erro" id="erroNome"></small>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="usuario@dominio.com" autocomplete="email">
+            <small class="campo__erro" id="erroEmail"></small>
+          </div>
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..."></textarea>
+            <small class="campo__erro" id="erroMensagem"></small>
+          </div>
+          <button type="submit" class="botao botao--primario botao--largo">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <p>© <span id="anoAtual">2026</span> Murilo Henrique Kolling</p>
+  </footer>
+
+  <!-- ===================== MODAL DE CONFIRMAÇÃO ===================== -->
+  <!-- Fica escondido e é exibido pelo JavaScript após o "envio" do formulário -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" hidden>
+    <div class="modal__caixa">
+      <h2 id="modalTitulo">Mensagem enviada com sucesso!</h2>
+      <p id="modalTexto">Obrigado pelo contato. Responderei o mais breve possível.</p>
+      <button class="botao botao--primario" id="modalFechar">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Script principal (carregado no final para o HTML já estar disponível) -->
+  <script src="js/script.js"></script>
+</body>
+</html>
