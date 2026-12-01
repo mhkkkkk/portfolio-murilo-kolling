@@ -1,19 +1,4 @@
-/* =================================================================
-   Portfólio — Murilo Henrique Kolling
-   Folha de estilos em CSS3 puro (sem frameworks).
-
-   Organização:
-   1. Variáveis de cor
-   2. Reset e estilos base
-   3. Cabeçalho e menu (incluindo menu responsivo)
-   4. Componentes reutilizáveis (botões, cartões, títulos)
-   5. Seções: Sobre, Formação, Portfólio, Contato
-   6. Modal de confirmação e rodapé
-   7. Responsividade (media queries)
-   ================================================================= */
-
-/* ---------- 1. VARIÁVEIS DE COR ---------- */
-/* Cores do site: todas saem destas variáveis */
+/* cores */
 :root {
   --fundo: #f6f4ef;
   --fundo-alt: #ecebe4;
@@ -21,18 +6,17 @@
   --texto: #1d2129;
   --texto-suave: #5b6170;
   --borda: #dcd9cf;
-  --primaria: #0f6e5c;          /* verde-petróleo */
+  --primaria: #0f6e5c;
   --primaria-hover: #0b5546;
   --primaria-suave: #d6ece6;
-  --acento: #e2a33b;            /* âmbar para detalhes */
+  --acento: #e2a33b;
   --erro: #c0392b;
   --sombra: 0 10px 30px rgba(20, 30, 40, 0.08);
   --raio: 4px;
   --altura-menu: 68px;
 }
 
-
-/* ---------- 2. RESET E BASE ---------- */
+/* base */
 *,
 *::before,
 *::after {
@@ -42,8 +26,8 @@
 }
 
 html {
-  scroll-behavior: smooth;                       /* rolagem suave entre as âncoras */
-  scroll-padding-top: var(--altura-menu);        /* compensa o menu fixo ao pular para uma seção */
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--altura-menu);  /* pra nao ficar escondido atras do menu */
 }
 
 body {
@@ -62,7 +46,6 @@ h1, h2, h3 {
 a { color: var(--primaria); }
 ul, ol { list-style: none; }
 
-/* Container centraliza o conteúdo e limita a largura */
 .container {
   width: 100%;
   max-width: 1080px;
@@ -70,9 +53,9 @@ ul, ol { list-style: none; }
   padding: 0 20px;
 }
 
-/* ---------- 3. CABEÇALHO E MENU ---------- */
+/* menu */
 .cabecalho {
-  position: fixed;               /* menu fixo no topo, visível em todas as seções */
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -99,7 +82,7 @@ ul, ol { list-style: none; }
   font-size: 1.5rem;
   color: var(--texto);
   text-decoration: none;
-  margin-right: auto;            /* empurra menu e botões para a direita */
+  margin-right: auto;
 }
 .logo span { color: var(--acento); }
 
@@ -119,14 +102,12 @@ ul, ol { list-style: none; }
 }
 .menu__link:hover { color: var(--texto); background-color: var(--fundo-alt); }
 
-/* Link da seção que está visível na tela (classe aplicada pelo JS) */
 .menu__link.ativo {
   color: var(--primaria);
   background-color: var(--primaria-suave);
 }
 
-
-/* Botão hambúrguer: escondido no desktop, aparece no celular (ver media query) */
+/* hamburguer (so aparece no celular) */
 .menu-toggle {
   display: none;
   width: 40px;
@@ -147,17 +128,16 @@ ul, ol { list-style: none; }
   border-radius: 2px;
   transition: transform 0.3s, opacity 0.3s;
 }
-/* Quando o menu está aberto, as 3 linhas viram um "X" */
+/* vira um X quando abre */
 .menu-toggle.aberto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .menu-toggle.aberto span:nth-child(2) { opacity: 0; }
 .menu-toggle.aberto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ---------- 4. COMPONENTES ---------- */
+/* componentes */
 .secao {
   padding: 96px 0;
 }
 .secao--alternada { background-color: var(--fundo-alt); }
-
 
 .titulo-secao {
   font-size: clamp(2rem, 4vw, 2.6rem);
@@ -197,10 +177,7 @@ ul, ol { list-style: none; }
   box-shadow: var(--sombra);
 }
 
-
-/* ---------- 5. SEÇÕES ---------- */
-
-/* --- Sobre mim --- */
+/* sobre */
 .secao--sobre {
   padding-top: calc(var(--altura-menu) + 72px);
 }
@@ -236,7 +213,6 @@ ul, ol { list-style: none; }
   margin-top: 28px;
 }
 
-
 .cartao__titulo { font-size: 1.15rem; margin-bottom: 14px; }
 
 .info-lista div {
@@ -268,12 +244,11 @@ ul, ol { list-style: none; }
 .hobby h3 { margin-bottom: 6px; }
 .hobby p { color: var(--texto-suave); font-size: 0.95rem; }
 
-/* --- Formação: linha do tempo --- */
+/* formacao */
 .linha-tempo {
   position: relative;
   padding-left: 32px;
 }
-/* Linha vertical da linha do tempo */
 .linha-tempo::before {
   content: '';
   position: absolute;
@@ -292,7 +267,6 @@ ul, ol { list-style: none; }
   padding: 24px;
   margin-bottom: 20px;
 }
-/* Bolinha de cada item na linha do tempo */
 .linha-tempo__item::before {
   content: '';
   position: absolute;
@@ -307,10 +281,6 @@ ul, ol { list-style: none; }
 .linha-tempo__item h3 { font-size: 1.25rem; margin: 8px 0 4px; }
 .linha-tempo__local { color: var(--primaria); font-weight: 500; margin-bottom: 8px; }
 
-
-
-
-/* Idiomas: lista simples */
 .idiomas {
   display: grid;
   gap: 8px;
@@ -318,7 +288,7 @@ ul, ol { list-style: none; }
 }
 .idiomas strong { color: var(--texto); }
 
-/* --- Portfólio --- */
+/* portfolio */
 .cartao--aviso {
   display: flex;
   gap: 18px;
@@ -327,7 +297,7 @@ ul, ol { list-style: none; }
   font-size: 1.05rem;
 }
 
-/* --- Contato --- */
+/* contato */
 .contato {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -378,7 +348,6 @@ ul, ol { list-style: none; }
   box-shadow: 0 0 0 3px var(--primaria-suave);
 }
 
-/* Estado de erro: aplicado pelo JS quando o campo é inválido */
 .campo.invalido input,
 .campo.invalido textarea { border-color: var(--erro); }
 .campo__erro {
@@ -389,7 +358,7 @@ ul, ol { list-style: none; }
   font-size: 0.85rem;
 }
 
-/* ---------- 6. MODAL E RODAPÉ ---------- */
+/* modal e rodape */
 .modal {
   position: fixed;
   inset: 0;
@@ -426,16 +395,15 @@ ul, ol { list-style: none; }
   border-top: 1px solid var(--borda);
 }
 
-/* ---------- 7. RESPONSIVIDADE ---------- */
+/* responsivo */
 
-/* Tablets e telas médias */
 @media (max-width: 860px) {
   .sobre,
   .contato { grid-template-columns: 1fr; }
   .hobbies { grid-template-columns: 1fr 1fr; }
 }
 
-/* Celulares: o menu vira um painel que abre/fecha pelo botão hambúrguer */
+/* celular */
 @media (max-width: 700px) {
   .menu-toggle { display: flex; order: 3; }
 
@@ -447,12 +415,10 @@ ul, ol { list-style: none; }
     background-color: var(--superficie);
     border-bottom: 1px solid var(--borda);
     box-shadow: var(--sombra);
-    /* escondido por padrão (altura zero) */
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.35s ease;
   }
-  /* Classe adicionada pelo JS ao clicar no hambúrguer */
   .menu.aberto { max-height: 320px; }
 
   .menu ul {
